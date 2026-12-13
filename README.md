@@ -5,7 +5,7 @@
 [![Vim mode](https://img.shields.io/badge/Vim-mode-8ff0a4?style=flat-square&labelColor=202020&logo=vim&logoColor=white)](#keymap)
 [![Platform: macOS](https://img.shields.io/badge/platform-macOS-99c1f1?style=flat-square&labelColor=202020&logo=apple&logoColor=white)](#install)
 
-My [Zed](https://zed.dev) settings, keymap and tasks, kept in git so they follow me between machines. Zed has no built-in settings sync, so the config folder itself is the repository.
+My [Zed](https://zed.dev) settings, keymap and tasks, kept in git so they follow me between machines. Zed has no built-in settings sync, so the files live in this repository and are symlinked into Zed's config folder.
 
 ## Features
 
@@ -23,7 +23,7 @@ My [Zed](https://zed.dev) settings, keymap and tasks, kept in git so they follow
 | `keymap.json`     | Custom key bindings on top of the default Zed keymap.             |
 | `tasks.json`      | Global tasks, run with `task: spawn`.                             |
 | `harlequin-db.sh` | Script behind the database tasks.                                 |
-| `.gitignore`      | Ignores everything else Zed stores in this folder.                |
+| `install.sh`      | Links the four files above into `~/.config/zed`.                  |
 
 ## Keymap
 
@@ -72,13 +72,16 @@ The script looks for a connection in this order: `$DATABASE_URL`, then the proje
 
 ## Install
 
-Clone into the Zed config folder before launching Zed for the first time, while the folder is still empty:
+Clone the repository anywhere and run the install script:
 
 ```sh
-git clone https://github.com/awtb/zed-config ~/.config/zed
+git clone https://github.com/awtb/zed-config ~/Projects/pet/zed-config
+~/Projects/pet/zed-config/install.sh
 ```
 
-If Zed has already created the folder, move it aside first (`mv ~/.config/zed ~/.config/zed.bak`).
+The script symlinks `settings.json`, `keymap.json`, `tasks.json` and `harlequin-db.sh` into `~/.config/zed`. A file that already exists there is kept as `<name>.bak`. It is safe to run again, and `ZED_CONFIG_DIR` overrides the target folder.
+
+Do not move the clone afterwards without re-running the script: the links point at its absolute path.
 
 ### Requirements
 
@@ -86,21 +89,30 @@ If Zed has already created the folder, move it aside first (`mv ~/.config/zed ~/
 - **Python tools.** `pyrefly` and `ruff` for the Python setup.
 - **Database tasks.** `harlequin` with its Postgres adapter. The script also calls `~/.config/harlequin/install.sh`, which is not part of this repository; remove that line if you don't have it.
 
+## How it works
+
+```
+~/.config/zed/settings.json  ->  ~/Projects/pet/zed-config/settings.json
+~/.config/zed/keymap.json    ->  ~/Projects/pet/zed-config/keymap.json
+~/.config/zed/tasks.json     ->  ~/Projects/pet/zed-config/tasks.json
+~/.config/zed/harlequin-db.sh ->  ~/Projects/pet/zed-config/harlequin-db.sh
+```
+
+Zed reads and writes its config through the links, so edits made in Zed (`zed: open settings`, `zed: open keymap`) land in the repository. Everything else Zed keeps in `~/.config/zed` (conversations, prompts, local themes) stays out of git.
+
 ## Syncing
 
 After changing the config:
 
 ```sh
-cd ~/.config/zed && git commit -am "Update config" && git push
+cd ~/Projects/pet/zed-config && git commit -am "Update config" && git push
 ```
 
 On another machine:
 
 ```sh
-cd ~/.config/zed && git pull
+cd ~/Projects/pet/zed-config && git pull
 ```
-
-Zed reloads settings and key bindings as soon as the files change.
 
 ## License
 
