@@ -1,0 +1,7 @@
+# Track only the hand-written config; ignore everything else Zed puts here.
+/*
+!/.gitignore
+!/settings.json
+!/keymap.json
+!/tasks.json
+!/harlequin-db.sh

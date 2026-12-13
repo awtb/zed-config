@@ -1,0 +1,23 @@
+// Global Zed tasks. Run with `task: spawn` from the command palette.
+[
+  {
+    "label": "DB: open Postgres (harlequin)",
+    "command": "~/.config/zed/harlequin-db.sh",
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "use_new_terminal": false,
+    "allow_concurrent_runs": false,
+    "reveal": "always",
+    "reveal_target": "center",
+    "hide": "on_success"
+  },
+  {
+    "label": "DB: open Postgres read-only (harlequin)",
+    "command": "~/.config/zed/harlequin-db.sh --read-only",
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "use_new_terminal": false,
+    "allow_concurrent_runs": false,
+    "reveal": "always",
+    "reveal_target": "center",
+    "hide": "on_success"
+  }
+]

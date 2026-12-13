@@ -1,0 +1,68 @@
+[
+  {
+    "bindings": {
+      "cmd-shift-a": "agent::Toggle",
+      "cmd-shift-e": "project_panel::Toggle",
+      "cmd-shift-g": "git_panel::Toggle",
+      "cmd-shift-d": "debug_panel::Toggle",
+      "cmd-shift-c": "collab_panel::Toggle",
+      "cmd-shift-b": "outline_panel::Toggle",
+      "cmd-shift-l": "multi_workspace::ToggleWorkspaceSidebar",
+      "cmd-escape": "workspace::FocusCenterPane"
+    }
+  },
+  {
+    "context": "vim_mode == normal && !menu",
+    "bindings": {
+      "space a": "agent::Toggle"
+    }
+  },
+  {
+    "context": "vim_mode == insert",
+    "bindings": {
+      "j k": "vim::NormalBefore"
+    }
+  },
+  {
+    "context": "(vim_mode == normal && !menu) || MarkdownPreview",
+    "bindings": {
+      "shift-h": "pane::ActivatePreviousItem",
+      "shift-l": "pane::ActivateNextItem"
+    }
+  },
+  {
+    "context": "((VimControl && vim_mode != operator) || (Dock && !Editor) || (ThreadsSidebar && not_searching) || MarkdownPreview) && !Terminal && !menu",
+    "bindings": {
+      "ctrl-h": "workspace::ActivatePaneLeft",
+      "ctrl-j": "workspace::ActivatePaneDown",
+      "ctrl-k": "workspace::ActivatePaneUp",
+      "ctrl-l": "workspace::ActivatePaneRight"
+    }
+  },
+  {
+    "context": "Terminal",
+    "bindings": {
+      "ctrl-shift-h": "workspace::ActivatePaneLeft",
+      "ctrl-shift-j": "workspace::ActivatePaneDown",
+      "ctrl-shift-k": "workspace::ActivatePaneUp",
+      "ctrl-shift-l": "workspace::ActivatePaneRight"
+    }
+  },
+  {
+    "context": "AcpThread || (AcpThread > Editor)",
+    "bindings": {
+      "alt-j": "agent::ScrollOutputLineDown",
+      "alt-k": "agent::ScrollOutputLineUp",
+      "alt-l": "agent::ScrollOutputToBottom"
+    }
+  },
+  {
+    "context": "MarkdownPreview",
+    "bindings": {
+      "j": "markdown::ScrollDown",
+      "k": "markdown::ScrollUp",
+      "}": "markdown::ScrollDownByItem",
+      "{": "markdown::ScrollUpByItem"
+    }
+  }
+]
