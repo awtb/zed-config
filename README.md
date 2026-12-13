@@ -13,6 +13,7 @@ My [Zed](https://zed.dev) settings, keymap and tasks, kept in git so they follow
 - **One shortcut per panel.** Every panel toggles with `cmd-shift-<letter>`; tool panels dock left, the agent docks right.
 - **Python setup.** Pyrefly for types, Ruff for linting, formatting and import sorting on save.
 - **Flat dark look.** Slate Dark with overrides that put one `#202020` background everywhere. The same look is packaged as the [State](https://github.com/awtb/state-theme) theme.
+- **Extensions included.** The theme, icons and language extensions are listed in the settings, so Zed installs them by itself on a new machine.
 - **Database task.** Opens the current project's Postgres database in [harlequin](https://harlequin.sh), reading the connection from the project's `.env`.
 
 ## Files
@@ -85,7 +86,7 @@ Do not move the clone afterwards without re-running the script: the links point 
 
 ### Requirements
 
-- **Extensions.** The Slate theme and the File Icons icon theme, installed from `zed: extensions`. The JetBrains themes and icons install automatically.
+- **Extensions.** Nothing to do: Zed installs the ones listed under `auto_install_extensions` in `settings.json` on startup. That covers the Slate theme, the File Icons icon theme and the language extensions (Dockerfile, Emmet, Git, HTML, INI, Just, Make, Nginx, Terraform, TOML).
 - **Python tools.** `pyrefly` and `ruff` for the Python setup.
 - **Database tasks.** `harlequin` with its Postgres adapter. The script also calls `~/.config/harlequin/install.sh`, which is not part of this repository; remove that line if you don't have it.
 
