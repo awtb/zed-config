@@ -5,26 +5,48 @@
 [![Vim mode](https://img.shields.io/badge/Vim-mode-8ff0a4?style=flat-square&labelColor=202020&logo=vim&logoColor=white)](#keymap)
 [![Platform: macOS](https://img.shields.io/badge/platform-macOS-99c1f1?style=flat-square&labelColor=202020&logo=apple&logoColor=white)](#install)
 
-My [Zed](https://zed.dev) settings, keymap and tasks, kept in git so they follow me between machines. Zed has no built-in settings sync, so the files live in this repository and are symlinked into Zed's config folder.
+My [Zed](https://zed.dev) settings, keymap, tasks and extension list in one repository. Zed has no built-in settings sync, so this is how the setup follows me between machines.
 
-## Features
+## Install
 
-- **Vim mode** with `j k` to leave insert mode and `ctrl-h/j/k/l` to move between panes, docks and the terminal.
-- **One shortcut per panel.** Every panel toggles with `cmd-shift-<letter>`; tool panels dock left, the agent docks right.
-- **Python setup.** Pyrefly for types, Ruff for linting, formatting and import sorting on save.
-- **Flat dark look.** Slate Dark with overrides that put one `#202020` background everywhere. The same look is packaged as the [State](https://github.com/awtb/state-theme) theme.
-- **Extensions included.** The theme, icons and language extensions are listed in the settings, so Zed installs them by itself on a new machine.
-- **Database task.** Opens the current project's Postgres database in [harlequin](https://harlequin.sh), reading the connection from the project's `.env`.
+```sh
+git clone https://github.com/awtb/zed-config
+cd zed-config
+./install.sh
+```
 
-## Files
+Start Zed afterwards. It picks up the settings and installs the [extensions](#extensions) on its own.
 
-| File              | What it is                                                        |
-| ----------------- | ----------------------------------------------------------------- |
-| `settings.json`   | Editor, panel, agent, language and theme settings.                |
-| `keymap.json`     | Custom key bindings on top of the default Zed keymap.             |
-| `tasks.json`      | Global tasks, run with `task: spawn`.                             |
-| `harlequin-db.sh` | Script behind the database tasks.                                 |
-| `install.sh`      | Links the four files above into `~/.config/zed`.                  |
+`install.sh` symlinks the config files into `~/.config/zed`. A file that already exists there is kept as `<name>.bak`, and the script is safe to run again. Set `ZED_CONFIG_DIR` to link into a different folder.
+
+## What's inside
+
+| File              | What it is                                                         |
+| ----------------- | ------------------------------------------------------------------ |
+| `settings.json`   | Editor, panels, agent, Python, theme and the extension list.       |
+| `keymap.json`     | Custom key bindings on top of the default Zed keymap.              |
+| `tasks.json`      | Global tasks, run with `task: spawn`.                              |
+| `harlequin-db.sh` | Script behind the database tasks.                                  |
+| `install.sh`      | Links the four files above into `~/.config/zed`.                   |
+
+## Settings
+
+- **Editing.** Vim mode on the default Zed keymap, split diff view, 15 pt editor font and 16 pt UI font.
+- **Layout.** Project, outline, git and collab panels dock left; the agent panel docks right.
+- **Look.** Slate Dark with overrides that put one `#202020` background everywhere, faint borders and italic comments. The same look is packaged as the [State](https://github.com/awtb/state-theme) theme.
+- **Python.** Pyrefly for types and Ruff for linting, with formatting and import sorting on save. Pyright, basedpyright, ty and pylsp are switched off.
+- **Agent.** Claude Haiku 4.5 through Copilot Chat as the default model, plus the Claude and Codex agent servers. Agent tools are allowed to run without asking.
+
+### Extensions
+
+Zed installs everything listed under `auto_install_extensions` on startup, so nothing has to be installed by hand.
+
+| Kind      | Extensions                                                                            |
+| --------- | ------------------------------------------------------------------------------------- |
+| Theme     | `slate` (in use), `jetbrains-themes`                                                  |
+| Icons     | `file-icons` (in use), `jetbrains-new-ui-icons`                                       |
+| Languages | `dockerfile`, `html`, `ini`, `just`, `make`, `nginx`, `terraform`, `toml`             |
+| Tools     | `emmet`, `git-firefly`                                                                |
 
 ## Keymap
 
@@ -64,56 +86,52 @@ My [Zed](https://zed.dev) settings, keymap and tasks, kept in git so they follow
 
 ## Tasks
 
-| Task                                     | What it does                                   |
-| ---------------------------------------- | ---------------------------------------------- |
-| `DB: open Postgres (harlequin)`           | Opens the project's database in harlequin.     |
-| `DB: open Postgres read-only (harlequin)` | Same, with harlequin's `--read-only` flag.     |
+| Task                                      | What it does                                |
+| ----------------------------------------- | ------------------------------------------- |
+| `DB: open Postgres (harlequin)`           | Opens the project's database in harlequin.  |
+| `DB: open Postgres read-only (harlequin)` | Same, with harlequin's `--read-only` flag.  |
 
-The script looks for a connection in this order: `$DATABASE_URL`, then the project's `.env` (`DATABASE_URL`, or the `DB_*` / `POSTGRES_*` / `PG*` variables), and otherwise prompts for a URL. Set `ENV_FILE` to read a file other than `.env`.
+The script looks for a connection in this order:
 
-## Install
+1. `$DATABASE_URL`
+2. the project's `.env`: `DATABASE_URL`, or the `DB_*` / `POSTGRES_*` / `PG*` variables
+3. a prompt for the URL
 
-Clone the repository anywhere and run the install script:
-
-```sh
-git clone https://github.com/awtb/zed-config ~/Projects/pet/zed-config
-~/Projects/pet/zed-config/install.sh
-```
-
-The script symlinks `settings.json`, `keymap.json`, `tasks.json` and `harlequin-db.sh` into `~/.config/zed`. A file that already exists there is kept as `<name>.bak`. It is safe to run again, and `ZED_CONFIG_DIR` overrides the target folder.
-
-Do not move the clone afterwards without re-running the script: the links point at its absolute path.
-
-### Requirements
-
-- **Extensions.** Nothing to do: Zed installs the ones listed under `auto_install_extensions` in `settings.json` on startup. That covers the Slate theme, the File Icons icon theme and the language extensions (Dockerfile, Emmet, Git, HTML, INI, Just, Make, Nginx, Terraform, TOML).
-- **Python tools.** `pyrefly` and `ruff` for the Python setup.
-- **Database tasks.** `harlequin` with its Postgres adapter. The script also calls `~/.config/harlequin/install.sh`, which is not part of this repository; remove that line if you don't have it.
-
-## How it works
-
-```
-~/.config/zed/settings.json  ->  ~/Projects/pet/zed-config/settings.json
-~/.config/zed/keymap.json    ->  ~/Projects/pet/zed-config/keymap.json
-~/.config/zed/tasks.json     ->  ~/Projects/pet/zed-config/tasks.json
-~/.config/zed/harlequin-db.sh ->  ~/Projects/pet/zed-config/harlequin-db.sh
-```
-
-Zed reads and writes its config through the links, so edits made in Zed (`zed: open settings`, `zed: open keymap`) land in the repository. Everything else Zed keeps in `~/.config/zed` (conversations, prompts, local themes) stays out of git.
+Set `ENV_FILE` to read a file other than `.env`.
 
 ## Syncing
 
-After changing the config:
+The files in `~/.config/zed` are links into the clone:
 
-```sh
-cd ~/Projects/pet/zed-config && git commit -am "Update config" && git push
+```
+~/.config/zed/settings.json    ->  <clone>/settings.json
+~/.config/zed/keymap.json      ->  <clone>/keymap.json
+~/.config/zed/tasks.json       ->  <clone>/tasks.json
+~/.config/zed/harlequin-db.sh  ->  <clone>/harlequin-db.sh
 ```
 
-On another machine:
+Zed reads its config through the links, so the repository is always the live config. Everything else Zed keeps in `~/.config/zed` (conversations, prompts, local themes) stays out of git.
+
+To publish a change, from the clone:
 
 ```sh
-cd ~/Projects/pet/zed-config && git pull
+git commit -am "Update config" && git push
 ```
+
+To pick it up on another machine:
+
+```sh
+git pull
+```
+
+The links point at the clone's absolute path. If you move the clone, run `./install.sh` again.
+
+## Requirements
+
+Only what the config calls out to; Zed itself needs nothing extra.
+
+- **Python setup:** [`pyrefly`](https://pyrefly.org) and [`ruff`](https://docs.astral.sh/ruff/).
+- **Database tasks:** [`harlequin`](https://harlequin.sh) with its Postgres adapter. The script also calls `~/.config/harlequin/install.sh`, which is not part of this repository; remove that line if you don't have it.
 
 ## License
 
